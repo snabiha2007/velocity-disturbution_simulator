@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Velocity Distribution Visualizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="viewport" aria-label="3D velocity distribution simulation">
+        <div class="hud">
+          <div>
+            <p class="eyebrow">Velocity Distribution Visualizer</p>
+            <h1>Why Gas Speeds Form a Curve</h1>
+          </div>
+          <div class="metrics">
+            <span id="fps">60 fps</span>
+            <span id="body-count">0 molecules</span>
+            <span id="temperature-metric">300 K</span>
+          </div>
+        </div>
+
+        <div class="explain-bar" aria-label="Concept explanation">
+          <div>
+            <p id="explain-step">Step 1 of 5</p>
+            <strong id="explain-title">Gas molecules have different speeds</strong>
+            <span id="explain-text">Some are slow, many are medium speed, and a few are very fast.</span>
+          </div>
+          <div class="explain-actions">
+            <button id="explain-next" type="button">Next</button>
+            <button id="explain-close" class="icon-button" type="button" title="Hide explanation" aria-label="Hide explanation">x</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Simulation controls and graphs">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Controls</p>
+            <h2>Gas Chamber</h2>
+          </div>
+          <button id="pause" class="icon-button" type="button" title="Pause or resume simulation" aria-label="Pause or resume simulation">||</button>
+        </div>
+
+        <div class="control-grid">
+          <label>
+            Temperature
+            <input id="temperature" type="range" min="120" max="2500" step="10" value="300" />
+            <output id="temperature-out">300 K</output>
+          </label>
+
+          <label>
+            Molecules
+            <input id="molecule-count" type="range" min="80" max="420" step="10" value="260" />
+            <output id="molecule-count-out">260</output>
+          </label>
+
+          <label>
+            Time scale
+            <input id="time-scale" type="range" min="0.08" max="1.4" step="0.02" value="1" />
+            <output id="time-out">1.00x</output>
+          </label>
+
+          <label>
+            Camera mode
+            <select id="view-mode">
+              <option value="front" selected>Front chamber</option>
+              <option value="free">Free orbit</option>
+              <option value="top">Top chamber</option>
+            </select>
+          </label>
+
+          <label class="toggle">
+            <input id="compare" type="checkbox" checked />
+            <span>Compare cold vs hot curves</span>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="cool" type="button">Cool Gas</button>
+          <button id="heat" class="primary" type="button">Heat Gas</button>
+        </div>
+        <div class="button-row">
+          <button id="reset" type="button">Reset Molecules</button>
+          <button id="resample" type="button">Resample Speeds</button>
+        </div>
+
+        <div class="graph-block">
+          <div class="section-title">
+            <span>Speed histogram + Maxwell-Boltzmann curve</span>
+            <strong id="graph-range">0-1700 m/s</strong>
+          </div>
+          <canvas id="distribution-graph" width="352" height="230" aria-label="velocity distribution graph"></canvas>
+        </div>
+
+        <div class="closeup-block">
+          <div class="section-title">
+            <span>Collision close-up</span>
+            <strong id="collision-label">waiting</strong>
+          </div>
+          <canvas id="collision-view" width="352" height="150" aria-label="3D collision close-up"></canvas>
+        </div>
+
+        <div class="equations" aria-label="Velocity distribution equations">
+          <div><span>Distribution</span><strong>f(v)=4&pi;(m/2&pi;kT)<sup>3/2</sup>v<sup>2</sup>e<sup>-mv&sup2;/2kT</sup></strong></div>
+          <div><span>Most probable</span><strong>v<sub>p</sub>=&radic;(2kT/m)</strong></div>
+          <div><span>Mean speed</span><strong>v&#772;=&radic;(8kT/&pi;m)</strong></div>
+          <div><span>RMS speed</span><strong>v<sub>rms</sub>=&radic;(3kT/m)</strong></div>
+        </div>
+
+        <div class="readout">
+          <div>
+            <span>Most probable speed</span>
+            <strong id="most-probable">0 m/s</strong>
+          </div>
+          <div>
+            <span>Mean speed</span>
+            <strong id="mean-speed">0 m/s</strong>
+          </div>
+          <div>
+            <span>RMS speed</span>
+            <strong id="rms-speed">0 m/s</strong>
+          </div>
+          <div>
+            <span>Insight</span>
+            <strong id="interaction">temperature broadens the curve</strong>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js?v=velocity-distribution-visualizer-3d-graph"></script>
+  </body>
+</html>
